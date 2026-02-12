@@ -9,11 +9,20 @@ int main() {
   while(true){
     std::cout << "$ ";
 
-    std::string command;
-    std::getline(std::cin, command);
+    std::string input;
+    std::getline(std::cin, input);
+
+    int p = input.find(" ");
+    std:string command = input.substring(0,p);
+    std:string params = input.substring(p,input.length());
     
-    if(command == "exit") break;
-    
-    std::cout << command << ": command not found" << std::endl;
+    switch(command){
+      case "exit":
+        return 0;
+      case "echo":
+        std::cout << params << "\n";
+      default:
+        std::cout << command << ": command not found" << std::endl;
+    }
   }
 }
