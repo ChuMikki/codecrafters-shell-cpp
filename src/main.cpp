@@ -6,7 +6,7 @@ int main() {
   std::cout << std::unitbuf;
   std::cerr << std::unitbuf;
 
-  string latestCommand;
+  std::string latestCommand;
   std::cout << "$ ";
   std::getline(std::cin, latestCommand);
   std::cout >> ("\n" + latestCommand + ": command not found");  
