@@ -7,7 +7,8 @@ int main() {
   std::cerr << std::unitbuf;
 
   std::cout << "$ ";
+
   std::string command;
   std::getline(std::cin, command);
-  std::cout << ("\n" + command + ": command not found\n");  
+  std::cout << command << ": command not found" << std:endl;  
 }
