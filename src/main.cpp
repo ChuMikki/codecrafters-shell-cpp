@@ -11,18 +11,17 @@ int main() {
 
     std::string input;
     std::getline(std::cin, input);
+   
+    if(input == "exit"){
+      return 0;
+    }
 
-    int p = input.find(" ");
-    std:string command = input.substring(0,p);
-    std:string params = input.substring(p,input.length());
-    
-    switch(command){
-      case "exit":
-        return 0;
-      case "echo":
-        std::cout << params << "\n";
-      default:
-        std::cout << command << ": command not found" << std::endl;
+    if(input.substr(0,4)=="echo"){
+      std::string text = input.substr(4,input.length());
+      std::cout << text << std::endl;
+    }
+    else{
+    std::cout << input << ": command not found" << std::endl;
     }
   }
 }
