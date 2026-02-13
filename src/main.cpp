@@ -11,17 +11,28 @@ int main() {
 
     std::string input;
     std::getline(std::cin, input);
-   
-    if(input == "exit"){
+
+    int split = input.find(" ");
+    std::string command = input.substr(0,split);
+    std::string args = input.substr(split+1,input.length());
+    
+    if(input=="exit"){
       return 0;
     }
 
-    if(input.substr(0,4)=="echo"){
-      std::string text = input.substr(5,input.length());
-      std::cout << text << std::endl;
+    if(command == "echo"){
+      std::cout << args << std::endl;
+    }
+    if(command == "type"){
+      if(args == "exit" || args == "echo" || args == "type"){
+        std::cout << args << " is a shell builtin" << std::endl;
+      }
+      else{
+        std::cout << input << ": not found" << std::endl;
+      }
     }
     else{
-    std::cout << input << ": command not found" << std::endl;
+      std::cout << input << ": command not found" << std::endl;
     }
   }
 }
