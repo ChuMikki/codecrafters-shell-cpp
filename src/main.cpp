@@ -28,7 +28,7 @@ int main() {
         std::cout << args << " is a shell builtin" << std::endl;
       }
       else{
-        std::cout << input << ": not found" << std::endl;
+        std::cout << args << ": not found" << std::endl;
       }
     }
     else{
