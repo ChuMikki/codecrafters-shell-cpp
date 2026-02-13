@@ -23,7 +23,7 @@ int main() {
     if(command == "echo"){
       std::cout << args << std::endl;
     }
-    if(command == "type"){
+    else if(command == "type"){
       if(args == "exit" || args == "echo" || args == "type"){
         std::cout << args << " is a shell builtin" << std::endl;
       }
