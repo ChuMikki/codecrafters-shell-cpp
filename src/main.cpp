@@ -1,6 +1,9 @@
 #include <iostream>
 #include <string>
 
+void echo(std::string args);
+void type(std::string args);
+
 int main() {
   // Flush after every std::cout / std:cerr
   std::cout << std::unitbuf;
@@ -21,18 +24,26 @@ int main() {
     }
 
     if(command == "echo"){
-      std::cout << args << std::endl;
+      echo(args);
     }
     else if(command == "type"){
-      if(args == "exit" || args == "echo" || args == "type"){
-        std::cout << args << " is a shell builtin" << std::endl;
-      }
-      else{
-        std::cout << args << ": not found" << std::endl;
-      }
+      type(args);
     }
     else{
       std::cout << input << ": command not found" << std::endl;
     }
+  }
+}
+
+void echo(std::string args){
+  std::cout << args << std::endl;
+}
+
+void type(std::string args){
+  if(args == "exit" || args == "echo" || args == "type"){
+    std::cout << args << " is a shell builtin" << std::endl;
+  }
+  else{
+    std::cout << args << ": not found" << std::endl;
   }
 }
