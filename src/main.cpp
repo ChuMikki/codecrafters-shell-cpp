@@ -4,6 +4,9 @@
 void echo(std::string args);
 void type(std::string args);
 
+const int nbuiltIns = 3;
+const std::string builtIns[nbuiltIns] = {"exit","echo","type"};
+
 int main() {
   // Flush after every std::cout / std:cerr
   std::cout << std::unitbuf;
@@ -40,7 +43,12 @@ void echo(std::string args){
 }
 
 void type(std::string args){
-  if(args == "exit" || args == "echo" || args == "type"){
+  bool isBuiltIn = true;
+  for(int i=0; i<nbuiltIns; i++){
+    isBuiltIn = isBuiltIn || args == builtIns[i];
+  }
+
+  if(isBuiltIn){
     std::cout << args << " is a shell builtin" << std::endl;
   }
   else{
