@@ -75,7 +75,7 @@ void type(std::string args){
 
   std::string exePath = searchPath(args);
   if(exePath != "not found"){
-    std::cout << args << " is /" << exePath << std::endl;
+    std::cout << args << " is " << exePath << std::endl;
     return;
   }
   
@@ -90,7 +90,7 @@ std::string searchPath(std::string key){
   while((end = PATH.find(os_pathsep, start)) != std::string::npos){
     const std::filesystem::path dir = PATH.substr(start,end);
     if(isExe(key, dir)){
-      return dir/key;
+      return (dir/key);
     }
     start = end+1;
   }
@@ -99,7 +99,7 @@ std::string searchPath(std::string key){
 
 bool isExe(std::string file, std::string dir){
   struct stat fileStat;
-  if(stat((dir+kPathSeparator+file).c_str(), &fileStat)<0){
+  if(stat((dir+kPathSeparator+file+".sh").c_str(), &fileStat)<0){
       return false;
   }
   if (fileStat.st_mode & S_IXUSR){
