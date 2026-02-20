@@ -53,9 +53,12 @@ int main() {
       type(args);
     }
     else{
-      runExe(input);
-      
+      if(searchPath(command) != emptyDir){
+        runExe(input);
+      }
+      else{  
       std::cout << input << ": command not found" << std::endl;
+      }
     }
   }
 }
