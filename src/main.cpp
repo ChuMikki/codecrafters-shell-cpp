@@ -3,13 +3,16 @@
 #include <cstdlib>
 #include <filesystem>
 #include <sys/stat.h>
+#include <stdio.h>
 
 void echo(std::string args);
 void type(std::string args);
+void runExe(std::string args);
 
-std::string searchPath(std::string key);
+std::filesystem::path searchPath(std::string key);
 bool isExe(std::string file, std::string dir);
 
+std::filesystem::path emptyDir = "";
 const char* env_var_path = "PATH";
 std::string PATH = getenv(env_var_path);
 #ifdef _WIN32
@@ -49,15 +52,15 @@ int main() {
     else if(command == "type"){
       type(args);
     }
-    else if(command == "path"){
-      std::cout << PATH << std::endl;
-    }
     else{
+      runExe(input);
+      
       std::cout << input << ": command not found" << std::endl;
     }
   }
 }
 
+//shell commands
 void echo(std::string args){
   std::cout << args << std::endl;
 }
@@ -74,7 +77,7 @@ void type(std::string args){
   }
 
   std::string exePath = searchPath(args);
-  if(exePath != "not found"){
+  if(exePath != emptyDir){
     std::cout << args << " is " << exePath << std::endl;
     return;
   }
@@ -82,7 +85,23 @@ void type(std::string args){
   std::cout << args << ": not found" << std::endl;
 }
 
-std::string searchPath(std::string key){
+void runExe(std::string args){
+  FILE *fp;
+  char buffer[1024]; 
+  fp = popen(args.c_str(), "r");
+  if (fp == NULL) {  
+    perror("popen");
+    return;  
+  }
+  while (fgets(buffer, sizeof(buffer), fp) != NULL) {  
+    printf("%s", buffer);  
+  }
+  pclose(fp);   
+}
+
+
+//sub-routines
+std::filesystem::path searchPath(std::string key){
   int start = 0;
   int end;
   
@@ -100,7 +119,7 @@ std::string searchPath(std::string key){
       return (finalDir/key);
   }
   
-  return "not found";
+  return emptyDir;
 }
 
 bool isExe(std::string file, std::string dir){
