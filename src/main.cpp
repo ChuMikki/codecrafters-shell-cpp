@@ -96,7 +96,6 @@ std::string searchPath(std::string key){
   }
   // routine for handling last dir that doesn't end in os_pathstep
   const std::filesystem::path finalDir = PATH.substr(start,PATH.length()-start);
-  std::cout << finalDir << "\n";
   if(isExe(key, finalDir)){
       return (finalDir/key);
   }
