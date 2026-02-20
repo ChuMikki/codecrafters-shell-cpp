@@ -88,18 +88,25 @@ std::string searchPath(std::string key){
   
   
   while((end = PATH.find(os_pathsep, start)) != std::string::npos){
-    const std::filesystem::path dir = PATH.substr(start,end);
+    const std::filesystem::path dir = PATH.substr(start,end-start);
     if(isExe(key, dir)){
       return (dir/key);
     }
     start = end+1;
   }
+  // routine for handling last dir that doesn't end in os_pathstep
+  const std::filesystem::path finalDir = PATH.substr(start,PATH.length()-start);
+  std::cout << finalDir << "\n";
+  if(isExe(key, finalDir)){
+      return (finalDir/key);
+  }
+  
   return "not found";
 }
 
 bool isExe(std::string file, std::string dir){
   struct stat fileStat;
-  if(stat((dir+kPathSeparator+file+".sh").c_str(), &fileStat)<0){
+  if(stat((dir+kPathSeparator+file).c_str(), &fileStat)<0){
       return false;
   }
   if (fileStat.st_mode & S_IXUSR){
