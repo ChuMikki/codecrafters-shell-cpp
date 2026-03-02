@@ -24,7 +24,7 @@ const char kPathSeparator = '/';
 #endif
 
 
-const int nbuiltIns = 3;
+const int nbuiltIns = 4;
 const std::string builtIns[nbuiltIns] = {"exit","echo","type"};
 
 int main() {
